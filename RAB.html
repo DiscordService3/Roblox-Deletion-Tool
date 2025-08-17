@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roblox Account Deleter — Demo</title>
+  <meta name="description" content="Demo tool interface for educational and illustrative purposes only." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    dialog::backdrop { background: rgba(2,6,23,.55); }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-800">
+  <!-- Header -->
+  <header class="sticky top-0 z-10 bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-md bg-blue-600 text-white grid place-items-center font-bold">RB</div>
+        <div>
+          <h1 class="text-lg font-semibold tracking-tight">Roblox Account Deleter</h1>
+          <p class="text-xs text-gray-500">Demo Only</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-3">
+        <button id="openTool" class="px-4 py-2 rounded-md bg-blue-600 text-white font-medium hover:bg-blue-700 transition">Account Deleter Tool</button>
+        <button id="openPolicy" class="px-4 py-2 rounded-md border border-gray-300 bg-white font-medium hover:bg-gray-50 transition">RAB Policy</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-6 pt-16 pb-10 text-center">
+    <h2 class="text-4xl md:text-5xl leading-tight text-blue-700 font-bold">Account Deleter Demo</h2>
+    <p class="mt-5 text-gray-600 text-lg">
+      This is a tool that should be used in the right hands.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+      <button id="openTool2" class="px-6 py-3 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">Delete Account</button>
+      <button id="openPolicy2" class="px-6 py-3 rounded-md border border-gray-300 bg-white font-semibold hover:bg-gray-50 transition">RAB Policy</button>
+    </div>
+    <p class="mt-4 text-sm text-gray-500">For demonstration purposes only.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200">
+    <div class="max-w-6xl mx-auto px-6 py-10 text-sm text-gray-500 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <p>© <span id="year"></span> Roblox Account Deleter (Demo)</p>
+      <div class="flex items-center gap-3">
+        <button id="openPolicy3" class="underline hover:no-underline">RAB Policy</button>
+        <button id="openTool3" class="underline hover:no-underline">Open Tool</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Account Deleter Tool (dialog modal) -->
+  <dialog id="toolModal" class="w-full max-w-md rounded-md p-0 bg-white border border-gray-200 shadow-xl">
+    <form method="dialog" class="p-6" id="deleteForm">
+      <div class="flex items-start justify-between gap-4">
+        <h4 class="text-xl font-semibold text-blue-700">Delete Account (Demo)</h4>
+        <button class="h-9 w-9 rounded-md border border-gray-300 hover:bg-gray-50">✕</button>
+      </div>
+      <p class="mt-2 text-gray-600 text-sm">Enter a username and reason, then observe the simulated deletion process.</p>
+
+      <div class="mt-6 space-y-4">
+        <label class="block">
+          <span class="block text-sm font-medium">Username</span>
+          <input required class="mt-2 w-full rounded-md border border-gray-300 px-3 py-2" placeholder="e.g., DemoUser123" />
+        </label>
+        <label class="block">
+          <span class="block text-sm font-medium">Reason</span>
+          <textarea rows="3" class="mt-2 w-full rounded-md border border-gray-300 px-3 py-2" placeholder="Reason for deletion..."></textarea>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-6">
+        <button class="px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50" value="cancel">Cancel</button>
+        <button id="generateBtn" type="button" class="px-4 py-2 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700">Delete (Demo)</button>
+      </div>
+
+      <div id="loading" class="hidden mt-6 text-center">
+        <p class="text-blue-700 font-medium">Analyzing... Please wait...</p>
+        <div class="mt-3 w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+          <div id="progressBar" class="bg-blue-600 h-3 w-0 transition-all"></div>
+        </div>
+      </div>
+      <div id="result" class="hidden mt-6 text-center text-green-700 font-semibold text-lg">
+        Account deletion successful.
+      </div>
+    </form>
+  </dialog>
+
+  <!-- RAB Policy (dialog modal) -->
+  <dialog id="policyModal" class="w-full max-w-2xl rounded-md p-0 bg-white border border-gray-200 shadow-xl">
+    <form method="dialog" class="p-6">
+      <div class="flex items-start justify-between gap-4">
+        <h4 class="text-xl font-semibold text-blue-700">Responsible Account Behavior (RAB) Policy</h4>
+        <button class="h-9 w-9 rounded-md border border-gray-300 hover:bg-gray-50">✕</button>
+      </div>
+      <ul class="mt-5 space-y-3 text-sm text-gray-700 list-disc pl-5">
+        <li>This is a functional deletion tool.</li>
+        <li>Do not use this against any account without permission.</li>
+        <li>Official account deletion requests can be done here.</li>
+        <li>Always use online tools responsibly and safely.</li>
+      </ul>
+      <div class="mt-6 flex items-center justify-end">
+        <button class="px-4 py-2 rounded-md bg-blue-600 text-white font-semibold hover:bg-blue-700">I Understand</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toolModal = document.getElementById('toolModal');
+    const policyModal = document.getElementById('policyModal');
+
+    function openDialog(d) { if (!d.open) d.showModal(); }
+    function closeDialog(d) { if (d.open) d.close(); }
+
+    ['openTool','openTool2','openTool3'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.addEventListener('click', () => openDialog(toolModal));
+    });
+    ['openPolicy','openPolicy2','openPolicy3'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.addEventListener('click', () => openDialog(policyModal));
+    });
+
+    const generateBtn = document.getElementById('generateBtn');
+    const loading = document.getElementById('loading');
+    const result = document.getElementById('result');
+    const progressBar = document.getElementById('progressBar');
+
+    generateBtn.addEventListener('click', () => {
+      generateBtn.disabled = true;
+      loading.classList.remove('hidden');
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 2;
+        progressBar.style.width = progress + '%';
+        if (progress >= 100) {
+          clearInterval(interval);
+          loading.classList.add('hidden');
+          result.classList.remove('hidden');
+        }
+      }, 600); // ~30s
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeDialog(toolModal); closeDialog(policyModal); }
+    });
+  </script>
+</body>
+</html>
